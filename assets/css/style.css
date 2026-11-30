@@ -117,7 +117,8 @@ p { margin: 0 0 1em; }
 .program li { padding: 0.55rem 0; border-bottom: 1px dotted var(--gray-light); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .program li:last-child { border-bottom: 0; }
 .program .work { font-family: var(--serif); font-size: 1.12rem; }
-.program .who { color: var(--ink-soft); font-size: 0.95rem; }
+.program .who { color: var(--ink-soft); font-size: 0.95rem; flex: 1 1 0; min-width: 10rem; text-align: right; }
+.program .who i { white-space: nowrap; }
 .program .break { justify-content: center; color: var(--gray); font-family: var(--serif); font-style: italic; font-size: 1rem; border-bottom: 0; padding: 0.9rem 0 0.4rem; }
 .program .group { display: block; border-bottom: 0; padding-bottom: 0; }
 .program .group .work { display: block; }
