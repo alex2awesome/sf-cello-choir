@@ -39,7 +39,7 @@
       <h1>SF Cello Choir</h1>
       <p class="tagline">Free classical concerts played by all, for all.</p>
       <p class="created">Founded by <a href="#founders">Lucas and Alexander Spangher</a></p>
-      <p class="hero-actions"><a class="btn" href="#performances">Past performances</a><a class="btn" href="#email-list">Join the email list</a></p>
+      <p class="hero-actions"><a class="btn" href="#past">Past performances</a><a class="btn" href="#email-list">Join the email list</a></p>
     </div>
     <div class="carousel" aria-roledescription="carousel" aria-label="Scenes from our concerts" data-interval="4500">
       <div class="carousel-track" aria-live="off">
@@ -128,7 +128,18 @@
     <p class="lede">We are planning the next program now. <a href="#email-list">Join the email list</a> and we will write when the date is set.</p>
 
     <div class="ornament between" aria-hidden="true"><span>&#119074;</span></div>
-    <h2 class="past-title"><small>Past performances</small>Second Helpings: Thanksgiving Chamber Concert</h2>
+    <div class="concerts" aria-roledescription="carousel" aria-label="Past performances">
+      <div class="concerts-head">
+        <p class="concerts-label" id="past">Past performances</p>
+        <div class="concerts-nav">
+          <button type="button" class="concerts-btn prev" aria-label="Previous concert">&#8249;</button>
+          <span class="concerts-count" aria-live="polite"></span>
+          <button type="button" class="concerts-btn next" aria-label="Next concert">&#8250;</button>
+        </div>
+      </div>
+      <div class="concerts-track">
+    <div class="concert-slide is-active" id="concert-2026-11-29" role="group" aria-roledescription="slide" aria-label="Second Helpings, November 29, 2026">
+    <h2 class="past-title">Second Helpings: Thanksgiving Chamber Concert</h2>
     <article class="concert-card">
       <div class="concert-head">
         <div class="date-block" aria-hidden="true"><span class="dow">Sun</span><span class="day">29</span><span class="mon">Nov</span></div>
@@ -165,7 +176,8 @@
         </div>
       </div>
     </article>
-
+    </div>
+    <div class="concert-slide" id="concert-2026-08-23" role="group" aria-roledescription="slide" aria-label="Dvořák and Popper, August 23, 2026">
     <h2 class="past-title">Dvo&#345;&aacute;k and Popper: Masterworks for Cello</h2>
     <article class="concert-card">
       <div class="concert-head">
@@ -263,6 +275,10 @@
     </div>
       <p class="more-recordings">More recordings are on <a href="https://www.youtube.com/@lucasspangher9022">Lucas's YouTube channel</a>.</p>
     </article>
+    </div>
+      </div>
+      <div class="concerts-dots" role="tablist" aria-label="Pick a concert"></div>
+    </div>
   </div>
 </section>
 

@@ -59,3 +59,50 @@ document.querySelectorAll('.carousel').forEach(function (root) {
   });
   start();
 });
+
+// Past concerts: one concert at a time, with arrows, a counter, dots, swipe, and
+// deep links (a hash inside a hidden concert brings that concert forward).
+document.querySelectorAll('.concerts').forEach(function (root) {
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.concert-slide'));
+  var dots = root.querySelector('.concerts-dots');
+  var count = root.querySelector('.concerts-count');
+  if (slides.length < 2 || !dots) { return; }
+  var index = Math.max(0, slides.findIndex(function (s) { return s.classList.contains('is-active'); }));
+  slides.forEach(function (slide, n) {
+    var dot = document.createElement('button');
+    dot.type = 'button'; dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', slide.getAttribute('aria-label') || ('Concert ' + (n + 1)));
+    dot.addEventListener('click', function () { show(n); });
+    dots.appendChild(dot);
+    slide.hidden = n !== index;
+  });
+  function show(n) {
+    slides[index].hidden = true; slides[index].classList.remove('is-active');
+    dots.children[index].setAttribute('aria-selected', 'false');
+    index = (n + slides.length) % slides.length;
+    slides[index].hidden = false; slides[index].classList.add('is-active');
+    dots.children[index].setAttribute('aria-selected', 'true');
+    count.textContent = (index + 1) + ' of ' + slides.length;
+  }
+  root.querySelector('.prev').addEventListener('click', function () { show(index - 1); });
+  root.querySelector('.next').addEventListener('click', function () { show(index + 1); });
+  var track = root.querySelector('.concerts-track'), touchX = null;
+  track.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (touchX === null) { return; }
+    var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 50) { show(dx < 0 ? index + 1 : index - 1); }
+  });
+  function showHash() {
+    if (!location.hash || location.hash.length < 2) { return; }
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
+    if (!el) { return; }
+    var slide = el.closest('.concert-slide');
+    if (slide && slide.hidden) { show(slides.indexOf(slide)); el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', showHash);
+  show(index);
+  root.classList.add('is-ready');
+  showHash();
+});
